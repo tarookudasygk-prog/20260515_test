@@ -1,0 +1,13 @@
+{
+  "name": "nasa-ssd-service",
+  "version": "1.0.0",
+  "description": "Simple NASA JPL SSD/CNEOS API service for Vercel",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  }
+}

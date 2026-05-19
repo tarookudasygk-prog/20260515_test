@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>地球接近天体ウォッチ — NASA JPL SSD</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>地球接近天体ウォッチ</h1>
+      <p class="sub">
+        NASA JPL Solar System Dynamics の
+        <a
+          href="https://ssd-api.jpl.nasa.gov/doc/cad.html"
+          target="_blank"
+          rel="noopener"
+          >Close Approach Data API</a
+        >
+        を使って、今後 Earth に接近する小惑星・彗星を表示します。
+      </p>
+    </header>
+
+    <main>
+      <section class="controls">
+        <label>
+          期間 (日数)
+          <select id="days">
+            <option value="7">今後 7 日</option>
+            <option value="30" selected>今後 30 日</option>
+            <option value="90">今後 90 日</option>
+            <option value="365">今後 365 日</option>
+          </select>
+        </label>
+
+        <label>
+          最大距離 (AU)
+          <select id="distMax">
+            <option value="0.01">0.01 (≒月までの約4倍)</option>
+            <option value="0.05" selected>0.05</option>
+            <option value="0.1">0.1</option>
+            <option value="0.2">0.2</option>
+          </select>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="phaOnly" />
+          潜在的に危険な天体 (PHA) のみ
+        </label>
+
+        <button id="reload" type="button">再読み込み</button>
+      </section>
+
+      <section id="status" class="status" aria-live="polite"></section>
+
+      <section class="table-wrap">
+        <table id="cad-table">
+          <thead>
+            <tr>
+              <th>名前</th>
+              <th>最接近 (UTC)</th>
+              <th>最接近距離 (LD)</th>
+              <th>相対速度 (km/s)</th>
+              <th>絶対等級 H</th>
+              <th>SBDB</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="lookup">
+        <h2>小天体ルックアップ</h2>
+        <form id="sbdb-form">
+          <input
+            type="text"
+            id="sbdb-q"
+            placeholder="例: Apophis, Bennu, 433"
+            autocomplete="off"
+          />
+          <button type="submit">検索</button>
+        </form>
+        <pre id="sbdb-out" hidden></pre>
+      </section>
+    </main>
+
+    <footer>
+      Data: NASA/JPL Solar System Dynamics ·
+      <a
+        href="https://ssd-api.jpl.nasa.gov/doc/index.php"
+        target="_blank"
+        rel="noopener"
+        >API ドキュメント</a
+      >
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

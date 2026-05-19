@@ -7,3 +7,9 @@ venv/
 
 # Downloaded tiles
 *.png
+
+# Node / Vercel
+node_modules/
+.vercel/
+.env
+.env.local
