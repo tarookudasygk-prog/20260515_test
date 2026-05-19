@@ -6,7 +6,7 @@ SBDB ルックアップもできます。Vercel にデプロイして使えま�
 
 ## 構成
 
-- `public/index.html` — フロントエンド (バニラ HTML/CSS/JS)
+- `index.html`, `app.js`, `styles.css` — フロントエンド (バニラ HTML/CSS/JS、プロジェクト直下)
 - `api/cad.js` — Close Approach Data API のプロキシ (Vercel Serverless Function)
 - `api/sbdb.js` — Small-Body Database Lookup API のプロキシ
 - `vercel.json` — Vercel 設定
